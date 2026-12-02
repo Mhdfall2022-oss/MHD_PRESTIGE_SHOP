@@ -1,0 +1,12 @@
+const PRODUITS = [
+  // Exemple de modèle à copier (retirez les deux barres pour l'activer) :
+  // {
+  //   id: 1,
+  //   nom_fr: "Nom du produit",
+  //   nom_ar: "اسم المنتج",
+  //   prix: 0,        // prix normal en MRU
+  //   promo: 0,       // prix promo en MRU, ou 0 si pas de promo
+  //   stock: 0,       // quantité disponible
+  //   image: "images/produit1.jpg"
+  // }
+];

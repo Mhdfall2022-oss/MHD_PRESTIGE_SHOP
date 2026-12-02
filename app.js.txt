@@ -1,0 +1,142 @@
+let langue = localStorage.getItem('langue') || 'fr';
+let panier = JSON.parse(localStorage.getItem('panier') || '[]');
+
+const $ = (id) => document.getElementById(id);
+
+function formaterPrix(n) {
+  return new Intl.NumberFormat('fr-FR').format(n) + ' MRU';
+}
+
+function appliquerLangue() {
+  document.documentElement.lang = langue;
+  document.documentElement.dir = langue === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-fr]').forEach((el) => {
+    el.textContent = langue === 'ar' ? el.dataset.ar : el.dataset.fr;
+  });
+  const rech = $('recherche');
+  rech.placeholder = langue === 'ar' ? rech.dataset.phAr : rech.dataset.phFr;
+  $('btn-langue').textContent = langue === 'ar' ? 'Français' : 'العربية';
+  afficherProduits();
+  afficherPanier();
+}
+
+function prixActuel(p) {
+  return p.promo && p.promo > 0 ? p.promo : p.prix;
+}
+
+function afficherProduits() {
+  const terme = $('recherche').value.toLowerCase().trim();
+  const liste = $('liste-produits');
+  liste.innerHTML = '';
+  const filtres = PRODUITS.filter((p) =>
+    (p.nom_fr + ' ' + p.nom_ar).toLowerCase().includes(terme)
+  );
+  $('vide').hidden = filtres.length > 0;
+  filtres.forEach((p) => {
+    const nom = langue === 'ar' ? p.nom_ar : p.nom_fr;
+    const fini = p.stock <= 0;
+    const enPromo = p.promo && p.promo > 0;
+    const carte = document.createElement('div');
+    carte.className = 'produit';
+    carte.innerHTML = `
+      <img src="${p.image}" alt="${nom}" loading="lazy">
+      <div class="produit-corps">
+        <h3>${nom}</h3>
+        <div class="prix">${enPromo ? '<s>' + formaterPrix(p.prix) + '</s> ' : ''}${formaterPrix(prixActuel(p))}</div>
+        ${fini ? '<div class="stock-fini">' + (langue === 'ar' ? 'نفدت الكمية' : 'Épuisé') + '</div>' : ''}
+        <button ${fini ? 'disabled' : ''} data-id="${p.id}">${langue === 'ar' ? 'أضف إلى السلة' : 'Ajouter au panier'}</button>
+      </div>`;
+    liste.appendChild(carte);
+  });
+  liste.querySelectorAll('button[data-id]').forEach((b) =>
+    b.addEventListener('click', () => ajouter(Number(b.dataset.id)))
+  );
+}
+
+function sauver() {
+  localStorage.setItem('panier', JSON.stringify(panier));
+  afficherPanier();
+}
+
+function ajouter(id) {
+  const p = PRODUITS.find((x) => x.id === id);
+  const ligne = panier.find((l) => l.id === id);
+  if (ligne) {
+    if (ligne.qte < p.stock) ligne.qte++;
+  } else {
+    panier.push({ id: id, qte: 1 });
+  }
+  sauver();
+  $('panneau-panier').hidden = false;
+}
+
+function changerQte(id, delta) {
+  const ligne = panier.find((l) => l.id === id);
+  const p = PRODUITS.find((x) => x.id === id);
+  if (!ligne) return;
+  ligne.qte += delta;
+  if (ligne.qte > p.stock) ligne.qte = p.stock;
+  if (ligne.qte <= 0) panier = panier.filter((l) => l.id !== id);
+  sauver();
+}
+
+function afficherPanier() {
+  const zone = $('lignes-panier');
+  zone.innerHTML = '';
+  let total = 0;
+  let compte = 0;
+  panier = panier.filter((l) => PRODUITS.some((p) => p.id === l.id));
+  panier.forEach((l) => {
+    const p = PRODUITS.find((x) => x.id === l.id);
+    const nom = langue === 'ar' ? p.nom_ar : p.nom_fr;
+    total += prixActuel(p) * l.qte;
+    compte += l.qte;
+    const div = document.createElement('div');
+    div.className = 'ligne-panier';
+    div.innerHTML = `<span>${nom} × ${l.qte}</span>
+      <span><button data-m="${p.id}">−</button> <button data-p="${p.id}">+</button></span>`;
+    zone.appendChild(div);
+  });
+  zone.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => changerQte(Number(b.dataset.m), -1)));
+  zone.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => changerQte(Number(b.dataset.p), 1)));
+  $('total').textContent = formaterPrix(total);
+  $('compteur').textContent = compte;
+}
+
+function commander() {
+  if (panier.length === 0) {
+    alert(langue === 'ar' ? 'السلة فارغة' : 'Votre panier est vide.');
+    return;
+  }
+  const nom = $('nom-client').value.trim();
+  const tel = $('tel-client').value.trim();
+  const adresse = $('adresse-client').value.trim();
+  if (!nom || !tel || !adresse) {
+    alert(langue === 'ar' ? 'الرجاء ملء كل الحقول' : 'Merci de remplir votre nom, téléphone et adresse.');
+    return;
+  }
+  let msg = 'Bonjour MHD PRESTIGE SHOP, je souhaite commander :%0A';
+  let total = 0;
+  panier.forEach((l) => {
+    const p = PRODUITS.find((x) => x.id === l.id);
+    const sous = prixActuel(p) * l.qte;
+    total += sous;
+    msg += `- ${p.nom_fr} x${l.qte} : ${formaterPrix(sous)}%0A`;
+  });
+  msg += `%0ATotal : ${formaterPrix(total)}%0A`;
+  msg += `Nom : ${nom}%0ATéléphone : ${tel}%0AAdresse : ${adresse}`;
+  const numero = $('pays').value;
+  window.open('https://wa.me/' + numero + '?text=' + msg, '_blank');
+}
+
+$('btn-langue').addEventListener('click', () => {
+  langue = langue === 'fr' ? 'ar' : 'fr';
+  localStorage.setItem('langue', langue);
+  appliquerLangue();
+});
+$('btn-panier').addEventListener('click', () => { $('panneau-panier').hidden = !$('panneau-panier').hidden; });
+$('fermer-panier').addEventListener('click', () => { $('panneau-panier').hidden = true; });
+$('recherche').addEventListener('input', afficherProduits);
+$('commander').addEventListener('click', commander);
+
+appliquerLangue();

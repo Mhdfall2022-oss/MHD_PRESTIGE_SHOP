@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MHD PRESTIGE SHOP</title>
+  <meta name="description" content="MHD PRESTIGE SHOP : qualité, style, confiance. Livraison en Mauritanie et au Sénégal.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="entete">
+  <div class="entete-contenu">
+    <a href="#accueil" class="logo-lien">
+      <img src="images/logo.png" alt="MHD PRESTIGE SHOP" class="logo" onerror="this.style.display='none'">
+      <span class="nom-marque">MHD PRESTIGE SHOP</span>
+    </a>
+    <nav class="menu">
+      <a href="#accueil" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+      <a href="#produits" data-fr="Produits" data-ar="المنتجات">Produits</a>
+      <a href="#livraison" data-fr="Livraison" data-ar="التوصيل">Livraison</a>
+      <a href="#contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
+    </nav>
+    <div class="actions">
+      <button id="btn-langue" class="btn-langue" aria-label="Changer de langue">العربية</button>
+      <button id="btn-panier" class="btn-panier" aria-label="Panier">🛒 <span id="compteur">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="accueil" class="hero">
+    <h1 data-fr="MHD PRESTIGE SHOP" data-ar="إم إتش دي بريستيج شوب">MHD PRESTIGE SHOP</h1>
+    <p class="slogan" data-fr="QUALITÉ • STYLE • CONFIANCE" data-ar="الجودة • الأناقة • الثقة">QUALITÉ • STYLE • CONFIANCE</p>
+    <a href="#produits" class="btn-principal" data-fr="Voir les produits" data-ar="شاهد المنتجات">Voir les produits</a>
+  </section>
+
+  <section id="produits" class="section">
+    <h2 data-fr="Nos produits" data-ar="منتجاتنا">Nos produits</h2>
+    <input type="search" id="recherche" class="recherche" placeholder="Rechercher..." data-ph-fr="Rechercher..." data-ph-ar="ابحث...">
+    <div id="liste-produits" class="grille"></div>
+    <p id="vide" class="vide" hidden data-fr="Les produits arrivent bientôt." data-ar="المنتجات قريباً.">Les produits arrivent bientôt.</p>
+  </section>
+
+  <section id="livraison" class="section section-claire">
+    <h2 data-fr="Livraison et paiement" data-ar="التوصيل والدفع">Livraison et paiement</h2>
+    <div class="cartes">
+      <div class="carte"><h3 data-fr="Livraison" data-ar="التوصيل">Livraison</h3><p data-fr="Nous livrons en Mauritanie et au Sénégal." data-ar="نوصل إلى موريتانيا والسنغال.">Nous livrons en Mauritanie et au Sénégal.</p></div>
+      <div class="carte"><h3 data-fr="Paiement" data-ar="الدفع">Paiement</h3><p data-fr="Paiement à la livraison, virement, ou arrangement par WhatsApp." data-ar="الدفع عند الاستلام أو التحويل أو عبر واتساب.">Paiement à la livraison, virement, ou arrangement par WhatsApp.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2 data-fr="Contact" data-ar="اتصل بنا">Contact</h2>
+    <div class="cartes">
+      <a class="carte lien-carte" href="https://wa.me/22234760013" target="_blank" rel="noopener"><h3>WhatsApp Mauritanie</h3><p>+222 34 76 00 13</p></a>
+      <a class="carte lien-carte" href="https://wa.me/221781947089" target="_blank" rel="noopener"><h3>WhatsApp Sénégal</h3><p>+221 78 194 70 89</p></a>
+      <a class="carte lien-carte" href="https://www.tiktok.com/@mhdprestigeshop" target="_blank" rel="noopener"><h3>TikTok</h3><p>@mhdprestigeshop</p></a>
+      <a class="carte lien-carte" href="https://www.snapchat.com/add/mhdprestigeshop" target="_blank" rel="noopener"><h3>Snapchat</h3><p>mhdprestigeshop</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>© MHD PRESTIGE SHOP — QUALITÉ • STYLE • CONFIANCE</p>
+</footer>
+
+<aside id="panneau-panier" class="panneau" hidden>
+  <div class="panneau-entete">
+    <h3 data-fr="Votre panier" data-ar="سلتك">Votre panier</h3>
+    <button id="fermer-panier" aria-label="Fermer">✕</button>
+  </div>
+  <div id="lignes-panier"></div>
+  <div class="total"><span data-fr="Total" data-ar="المجموع">Total</span> <strong id="total">0 MRU</strong></div>
+  <label class="champ"><span data-fr="Pays de livraison" data-ar="بلد التوصيل">Pays de livraison</span>
+    <select id="pays"><option value="22234760013">Mauritanie</option><option value="221781947089">Sénégal</option></select>
+  </label>
+  <label class="champ"><span data-fr="Votre nom" data-ar="اسمك">Votre nom</span><input type="text" id="nom-client"></label>
+  <label class="champ"><span data-fr="Votre téléphone" data-ar="هاتفك">Votre téléphone</span><input type="tel" id="tel-client" placeholder="+222 / +221"></label>
+  <label class="champ"><span data-fr="Adresse de livraison" data-ar="عنوان التوصيل">Adresse de livraison</span><input type="text" id="adresse-client"></label>
+  <button id="commander" class="btn-principal" data-fr="Commander par WhatsApp" data-ar="اطلب عبر واتساب">Commander par WhatsApp</button>
+</aside>
+
+<script src="produits.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

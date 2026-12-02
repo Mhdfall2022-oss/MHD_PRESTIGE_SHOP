@@ -1,0 +1,111 @@
+:root {
+  --blanc: #FFFFFF;
+  --vert: #90EE90;
+  --noir: #111111;
+  --gris: #f5f5f5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--blanc);
+  color: var(--noir);
+  line-height: 1.5;
+}
+
+html[dir="rtl"] body { font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
+
+.entete {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--blanc);
+  border-bottom: 3px solid var(--vert);
+}
+.entete-contenu {
+  max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.logo-lien { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--noir); }
+.logo { height: 46px; width: auto; }
+.nom-marque { font-weight: 800; letter-spacing: 1px; }
+.menu { display: flex; gap: 16px; }
+.menu a { color: var(--noir); text-decoration: none; font-weight: 600; }
+.menu a:hover { color: #2e8b57; }
+.actions { display: flex; gap: 8px; }
+
+button { font: inherit; cursor: pointer; }
+.btn-langue, .btn-panier {
+  background: var(--noir); color: var(--blanc);
+  border: none; border-radius: 20px; padding: 8px 14px; font-weight: 700;
+}
+.btn-panier { background: var(--vert); color: var(--noir); }
+
+.hero {
+  text-align: center; padding: 70px 16px;
+  background: linear-gradient(180deg, var(--blanc) 0%, #e9fbe9 100%);
+}
+.hero h1 { font-size: clamp(2rem, 7vw, 3.5rem); letter-spacing: 2px; }
+.slogan { margin: 12px 0 26px; font-size: 1.1rem; font-weight: 700; color: #2e8b57; }
+
+.btn-principal {
+  display: inline-block; background: var(--noir); color: var(--blanc);
+  border: none; border-radius: 10px; padding: 13px 26px;
+  font-weight: 700; text-decoration: none;
+}
+.btn-principal:hover { background: #2e8b57; }
+
+.section { max-width: 1100px; margin: 0 auto; padding: 44px 16px; }
+.section-claire { max-width: none; background: var(--gris); }
+.section-claire > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.section h2 { margin-bottom: 20px; font-size: 1.6rem; border-bottom: 3px solid var(--vert); display: inline-block; }
+
+.recherche {
+  display: block; width: 100%; max-width: 420px; margin: 0 0 22px;
+  padding: 11px 14px; border: 2px solid var(--noir); border-radius: 10px; font: inherit;
+}
+
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.produit {
+  border: 1px solid #ddd; border-radius: 14px; overflow: hidden; background: var(--blanc);
+  display: flex; flex-direction: column;
+}
+.produit img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--gris); }
+.produit-corps { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.produit h3 { font-size: 1rem; }
+.prix { font-weight: 800; }
+.stock-fini { color: #b00020; font-weight: 700; }
+.produit button {
+  margin-top: auto; background: var(--vert); color: var(--noir);
+  border: none; border-radius: 8px; padding: 10px; font-weight: 700;
+}
+.produit button:disabled { background: #ddd; color: #777; cursor: not-allowed; }
+.vide { text-align: center; padding: 30px; color: #555; }
+
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.carte {
+  background: var(--blanc); border: 1px solid #ddd; border-top: 4px solid var(--vert);
+  border-radius: 12px; padding: 18px; color: var(--noir); text-decoration: none;
+}
+.lien-carte:hover { border-top-color: var(--noir); }
+
+.pied { background: var(--noir); color: var(--blanc); text-align: center; padding: 22px 16px; }
+
+.panneau {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 100%);
+  background: var(--blanc); box-shadow: -4px 0 20px rgba(0,0,0,.25);
+  padding: 16px; overflow-y: auto; z-index: 100;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.panneau[hidden] { display: none; }
+html[dir="rtl"] .panneau { right: auto; left: 0; box-shadow: 4px 0 20px rgba(0,0,0,.25); }
+.panneau-entete { display: flex; justify-content: space-between; align-items: center; }
+.panneau-entete button { background: none; border: none; font-size: 1.4rem; }
+.ligne-panier { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid #eee; padding: 8px 0; }
+.ligne-panier button { background: var(--gris); border: 1px solid #ccc; border-radius: 6px; width: 28px; height: 28px; }
+.total { display: flex; justify-content: space-between; font-size: 1.15rem; padding: 8px 0; }
+.champ { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.champ input, .champ select { padding: 10px; border: 2px solid #ccc; border-radius: 8px; font: inherit; }
+
+@media (max-width: 600px) {
+  .menu { order: 3; width: 100%; justify-content: space-around; }
+}
